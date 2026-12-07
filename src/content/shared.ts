@@ -23,6 +23,7 @@ export const shared = {
     { name: 'Ila Singal', photo: 'review-1', before: '₹2,900', after: '₹450' },
     { name: 'Rajesh Kohli', photo: 'review-2', before: '₹3,800', after: '₹700' },
     { name: 'Suresh Kumar', photo: 'review-3', before: '₹3,300', after: '₹600' },
+    { name: 'Deepa Chaudhary', photo: 'review-4', before: '₹4,500', after: '₹1,100' },
   ],
   // What the forms' menus send in the lead email, in English whichever language the visitor
   // reads. The order here is the order of the menus; each key matches a label in en.ts and hi.ts.

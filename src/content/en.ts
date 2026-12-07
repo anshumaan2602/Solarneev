@@ -439,6 +439,7 @@ export const en = {
       { quote: 'Amazing service and support. They were professional and quick.', meta: 'Pallavpuram, Meerut · 3 kW' },
       { quote: 'They did the installation cleanly and explained everything really well, in detail.', meta: 'Pallavpuram, Meerut · 4 kW' },
       { quote: 'Amazing results and savings. The team is very supportive and responsive.', meta: 'Rohta Road, Meerut · 4 kW' },
+      { quote: 'I loved the service, the way they did the installation, and the support after installation.', meta: 'Pallavpuram, Meerut · 5 kW' },
     ],
   },
   loans: {

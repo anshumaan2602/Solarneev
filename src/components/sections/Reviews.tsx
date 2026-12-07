@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import review1 from "@/assets/review-1.jpg";
 import review2 from "@/assets/review-2.jpg";
 import review3 from "@/assets/review-3.jpg";
+import review4 from "@/assets/review-4.jpg";
 import { shared } from "@/content";
 import { useLang } from "../providers/LangProvider";
 import { ArrowIcon, QuoteIcon } from "../ui/icons";
@@ -13,6 +14,7 @@ const REVIEW_PHOTOS: Record<string, { src: string; width: number; height: number
   "review-1": review1,
   "review-2": review2,
   "review-3": review3,
+  "review-4": review4,
 };
 
 /** Customers with their photo, their words and their bill before and after, in a row that scrolls sideways. */
