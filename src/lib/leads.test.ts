@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { parseIndianMobile, submitLead } from "./leads";
+import { site } from "@/config/site";
+import { accessKeyFor, parseIndianMobile, submitLead } from "./leads";
 
 describe("parseIndianMobile", () => {
   it.each([
@@ -21,6 +22,28 @@ describe("parseIndianMobile", () => {
   });
   it.each(["", "12345", "5876543210", "98765432101", "+44 7911 123456"])("rejects %s", (raw) => {
     expect(parseIndianMobile(raw)).toBeNull();
+  });
+});
+
+describe("accessKeyFor", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
+  it.each(["en", "hi"] as const)("has a Web3Forms access key for the %s page", (lang) => {
+    expect(site.web3formsKeys[lang]).toMatch(/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/);
+  });
+  it.each([
+    ["is not set", undefined],
+    ["is empty", ""],
+  ])("gives each language its key from src/config/site.ts when NEXT_PUBLIC_WEB3FORMS_KEY %s", (_, env) => {
+    vi.stubEnv("NEXT_PUBLIC_WEB3FORMS_KEY", env);
+    expect(accessKeyFor("en")).toBe(site.web3formsKeys.en);
+    expect(accessKeyFor("hi")).toBe(site.web3formsKeys.hi);
+  });
+  it("uses NEXT_PUBLIC_WEB3FORMS_KEY for both languages when it is set", () => {
+    vi.stubEnv("NEXT_PUBLIC_WEB3FORMS_KEY", "env-key");
+    expect([accessKeyFor("en"), accessKeyFor("hi")]).toEqual(["env-key", "env-key"]);
   });
 });
 

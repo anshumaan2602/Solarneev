@@ -2,7 +2,7 @@
 
 import { useCallback, useMemo, useState } from "react";
 import { site } from "@/config/site";
-import { submitLead, type Lead } from "@/lib/leads";
+import { accessKeyFor, submitLead, type Lead } from "@/lib/leads";
 import { useLang } from "../providers/LangProvider";
 import s from "./LeadStatus.module.css";
 
@@ -21,13 +21,18 @@ export interface LeadSubmit {
  * request runs, so its outcome is still there to show.
  */
 export function useLeadSubmit(): LeadSubmit {
+  // The language shown, not the one the page loaded in: the switch changes it in place, along with the address.
+  const { lang } = useLang();
   const [phase, setPhase] = useState<LeadPhase>("idle");
-  const send = useCallback(async (lead: Lead) => {
-    setPhase("sending");
-    const result = await submitLead(lead);
-    setPhase(result.ok ? "sent" : "failed");
-    return result.ok;
-  }, []);
+  const send = useCallback(
+    async (lead: Lead) => {
+      setPhase("sending");
+      const result = await submitLead(lead, accessKeyFor(lang));
+      setPhase(result.ok ? "sent" : "failed");
+      return result.ok;
+    },
+    [lang],
+  );
   const reset = useCallback(() => setPhase("idle"), []);
   return useMemo(() => ({ phase, send, reset }), [phase, send, reset]);
 }

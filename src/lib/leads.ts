@@ -1,6 +1,10 @@
 // Sends a form to the business inbox through Web3Forms (https://web3forms.com).
 // The access key is public by design: Web3Forms ties it to one destination address.
-// It is read at build time, so set NEXT_PUBLIC_WEB3FORMS_KEY before `npm run build`.
+// The keys live in src/config/site.ts, one per page language. NEXT_PUBLIC_WEB3FORMS_KEY, if set
+// before `npm run build`, replaces both, e.g. to send test leads to another inbox.
+
+import { site } from "@/config/site";
+import type { Lang } from "@/content";
 
 const ENDPOINT = "https://api.web3forms.com/submit";
 
@@ -29,10 +33,16 @@ export function parseIndianMobile(raw: string): string | null {
   return match ? match[1] : null;
 }
 
-export async function submitLead(lead: Lead, key = process.env.NEXT_PUBLIC_WEB3FORMS_KEY): Promise<LeadResult> {
+/** The Web3Forms access key for leads sent from a page in this language. */
+export function accessKeyFor(lang: Lang): string {
+  // `||`, not `??`: an empty NEXT_PUBLIC_WEB3FORMS_KEY= copied from .env.example falls back too.
+  return process.env.NEXT_PUBLIC_WEB3FORMS_KEY || site.web3formsKeys[lang];
+}
+
+export async function submitLead(lead: Lead, key: string): Promise<LeadResult> {
   if (lead.botcheck) return { ok: true }; // a bot: drop it quietly
   if (!key) {
-    console.error("Lead not sent: NEXT_PUBLIC_WEB3FORMS_KEY is not set. See README.md.");
+    console.error("Lead not sent: no Web3Forms access key (web3formsKeys in src/config/site.ts). See README.md.");
     return { ok: false, reason: "missing-key" };
   }
   const body = new FormData();

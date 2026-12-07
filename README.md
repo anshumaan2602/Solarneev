@@ -23,11 +23,16 @@ npm run typecheck
 ## The forms
 
 The call-back form and the farm-pump form email their details through
-[Web3Forms](https://web3forms.com) (free for 250 submissions a month).
+[Web3Forms](https://web3forms.com) (free for 250 submissions a month). Each page language has its
+own access key, `web3formsKeys` in `src/config/site.ts`. The forms send with the key for the
+language the visitor is looking at, so English leads and Hindi (`/hi/`) leads arrive through
+separate Web3Forms forms. Which inbox each form emails is set in the Web3Forms dashboard. The keys
+are public by design, so they are fine in the page and in this repository. They are built into
+the page, so changing one means building again.
 
-1. Create an access key at web3forms.com for the inbox that should receive leads.
-2. Copy `.env.example` to `.env.local` and set `NEXT_PUBLIC_WEB3FORMS_KEY`.
-3. Rebuild. The key is built into the page, so changing it means building again.
+To send both languages' leads to another inbox without editing `site.ts`, for example while trying
+the forms out, copy `.env.example` to `.env.local`, set `NEXT_PUBLIC_WEB3FORMS_KEY` to that
+inbox's key, and rebuild.
 
 Without a key the forms still check what was typed, then say the message could not be sent and
 show the phone number. They never pretend to have sent anything.
@@ -39,7 +44,7 @@ show the phone number. They never pretend to have sent anything.
 | Any page text | `src/content/en.ts` and `src/content/hi.ts` (same keys in both) |
 | Founder and team names, review names and bills, the Hindi tagline | `src/content/shared.ts` |
 | Form menu choices, and the English wording the lead email shows for each | `leadValues` in `src/content/shared.ts`, plus each choice's label in the two content files |
-| Phone numbers, email, address, website, the "Our work so far" numbers, society and business price per kW | `src/config/site.ts` |
+| Phone numbers, email, address, website, the forms' Web3Forms keys, the "Our work so far" numbers, society and business price per kW | `src/config/site.ts` |
 | Home price list, states (sunshine, tariff, top-ups), slider steps | `src/lib/calc/data.ts` |
 | Subsidy, loan and savings rules | `src/lib/calc/calc.ts` |
 | Colours and font stacks | `src/app/globals.css` |
@@ -56,9 +61,9 @@ If you change a price or a rule, `npm test` fails until those sentences match th
 ## Deploying
 
 Upload the contents of `out/` to any static host. On Netlify, Vercel or Cloudflare Pages: build
-command `npm run build`, output directory `out`, and `NEXT_PUBLIC_WEB3FORMS_KEY` as an environment
-variable. Set the production address in `src/config/site.ts` (`url`); it is used for the canonical
-and language links search engines read.
+command `npm run build`, output directory `out`. No environment variables are needed. Set the
+production address in `src/config/site.ts` (`url`); it is used for the canonical and language
+links search engines read.
 
 ## How it is put together
 
