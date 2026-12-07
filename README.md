@@ -64,7 +64,8 @@ If you change a price or a rule, `npm test` fails until those sentences match th
 Upload the contents of `out/` to any static host. On Netlify, Vercel or Cloudflare Pages: build
 command `npm run build`, output directory `out`. No environment variables are needed. Set the
 production address in `src/config/site.ts` (`url`); it is used for the canonical and language
-links search engines read.
+links search engines read, and for the sitemap (`/sitemap.xml`, from `src/app/sitemap.ts`) and
+`/robots.txt` that points crawlers to it.
 
 ## How it is put together
 

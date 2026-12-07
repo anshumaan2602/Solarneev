@@ -7,6 +7,9 @@ import { LANG_PATHS } from "@/lib/langPath";
 
 const COPY = { en, hi };
 
+/** The address of each language version, keyed by hreflang code, as the pages and the sitemap list them. */
+export const HREFLANG_PATHS = { "en-IN": LANG_PATHS.en, "hi-IN": LANG_PATHS.hi, "x-default": LANG_PATHS.en };
+
 /** Title, description and language links for one language version of the page. */
 export function pageMetadata(lang: Lang): Metadata {
   const c = COPY[lang];
@@ -16,7 +19,7 @@ export function pageMetadata(lang: Lang): Metadata {
     description: c.meta.description,
     alternates: {
       canonical: LANG_PATHS[lang],
-      languages: { "en-IN": LANG_PATHS.en, "hi-IN": LANG_PATHS.hi, "x-default": LANG_PATHS.en },
+      languages: HREFLANG_PATHS,
     },
     openGraph: {
       type: "website",
