@@ -184,6 +184,12 @@
   padding-top: 14px;
 }
 
+/* A card without a quote: the name sits straight under the photo. */
+.footOnly {
+  border-top: 0;
+  padding-top: 0;
+}
+
 .who,
 .bill {
   display: grid;

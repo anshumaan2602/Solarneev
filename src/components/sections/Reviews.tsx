@@ -3,6 +3,8 @@ import review1 from "@/assets/review-1.jpg";
 import review2 from "@/assets/review-2.jpg";
 import review3 from "@/assets/review-3.jpg";
 import review4 from "@/assets/review-4.jpg";
+import review5 from "@/assets/review-5.jpg";
+import review6 from "@/assets/review-6.jpg";
 import { shared } from "@/content";
 import { useLang } from "../providers/LangProvider";
 import { ArrowIcon, QuoteIcon } from "../ui/icons";
@@ -15,6 +17,8 @@ const REVIEW_PHOTOS: Record<string, { src: string; width: number; height: number
   "review-2": review2,
   "review-3": review3,
   "review-4": review4,
+  "review-5": review5,
+  "review-6": review6,
 };
 
 /** Customers with their photo, their words and their bill before and after, in a row that scrolls sideways. */
@@ -108,11 +112,13 @@ export function Reviews() {
                     <div className={s.photo} aria-hidden="true" />
                   )}
                   <div className={s.body}>
-                    <blockquote className={s.quote}>
-                      <QuoteIcon size={26} fill="#E57A00" />
-                      <p className={s.text}>{q.quote}</p>
-                    </blockquote>
-                    <div className={s.foot}>
+                    {q.quote && (
+                      <blockquote className={s.quote}>
+                        <QuoteIcon size={26} fill="#E57A00" />
+                        <p className={s.text}>{q.quote}</p>
+                      </blockquote>
+                    )}
+                    <div className={q.quote ? s.foot : `${s.foot} ${s.footOnly}`}>
                       <div className={s.who}>
                         <span className={s.name}>{person.name}</span>
                         <span className={s.meta}>{q.meta}</span>
