@@ -17,8 +17,9 @@ export const shared = {
     { name: 'Nitin Tyagi', photo: 'site-engineer' },
     { name: 'Varun Rana', photo: 'customer-success' },
   ],
-  // One per review card, same order as reviews.quotes in en.ts and hi.ts. `photo` names an image in
-  // src/components/sections/Reviews.tsx. Bills are monthly, before and after solar.
+  // One per review card, same order as reviews.quotes in en.ts and hi.ts (leave out a card's `quote`
+  // there to show it without one). `photo` names an image in src/components/sections/Reviews.tsx.
+  // Bills are monthly, before and after solar.
   reviews: [
     { name: 'Ila Singal', photo: 'review-1', before: '₹2,900', after: '₹450' },
     { name: 'Rajesh Kohli', photo: 'review-2', before: '₹3,800', after: '₹700' },

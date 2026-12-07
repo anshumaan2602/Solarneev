@@ -440,9 +440,8 @@ export const en = {
       { quote: 'They did the installation cleanly and explained everything really well, in detail.', meta: 'Pallavpuram, Meerut · 4 kW' },
       { quote: 'Amazing results and savings. The team is very supportive and responsive.', meta: 'Rohta Road, Meerut · 4 kW' },
       { quote: 'I loved the service, the way they did the installation, and the support after installation.', meta: 'Pallavpuram, Meerut · 5 kW' },
-      // No quote yet: the card shows the photo, name and bills only.
-      { meta: 'Vrindavan Garden, Meerut · 3 kW' },
-      { meta: 'Gokul Vihar, Meerut · 4 kW' },
+      { quote: 'Just loved it. Saving a lot of money.', meta: 'Vrindavan Garden, Meerut · 3 kW' },
+      { quote: 'Amazing team, very supportive and professional.', meta: 'Gokul Vihar, Meerut · 4 kW' },
     ],
   },
   loans: {
