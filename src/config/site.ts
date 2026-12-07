@@ -41,8 +41,8 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   url: "https://www.solarneev.com",
   phones: [
-    { display: "+91 99973 79346", tel: "+919997379346" },
-    { display: "+91 99976 07347", tel: "+919997607347" },
+    { display: "+91 97624 66681", tel: "+919762466681" },
+    { display: "+91 97624 66682", tel: "+919762466682" },
   ],
   email: "solarneev.25@gmail.com",
   web3formsKeys: {
