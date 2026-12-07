@@ -43,6 +43,7 @@ show the phone number. They never pretend to have sent anything.
 |---|---|
 | Any page text | `src/content/en.ts` and `src/content/hi.ts` (same keys in both) |
 | Founder and team names, review names and bills, the Hindi tagline | `src/content/shared.ts` |
+| Team and review photos | `src/assets/`, listed in `Team.tsx` and `Reviews.tsx` |
 | Form menu choices, and the English wording the lead email shows for each | `leadValues` in `src/content/shared.ts`, plus each choice's label in the two content files |
 | Phone numbers, email, address, website, the forms' Web3Forms keys, the "Our work so far" numbers, society and business price per kW | `src/config/site.ts` |
 | Home price list, states (sunshine, tariff, top-ups), slider steps | `src/lib/calc/data.ts` |

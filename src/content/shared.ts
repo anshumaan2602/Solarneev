@@ -9,7 +9,6 @@ export const shared = {
   tagline: 'सूरज की ऊर्जा से रोशन करें अपना घर',
   // Each language's own name, for the language switch.
   languageNames: { en: 'English', hi: 'हिंदी' },
-  // Placeholders: replace with real people and real bills before launch.
   founder: { name: 'Anshumaan Gautam' },
   // Same order as team.members in en.ts and hi.ts. `photo` names an image in src/components/sections/Team.tsx.
   team: [
@@ -18,10 +17,11 @@ export const shared = {
     { name: 'Nitin Tyagi', photo: 'site-engineer' },
     { name: 'Varun Rana', photo: 'customer-success' },
   ],
+  // One per review card, same order as reviews.quotes in en.ts and hi.ts. `photo` names an image in
+  // src/components/sections/Reviews.tsx. Bills are monthly, before and after solar.
   reviews: [
-    { name: '[Customer name]', before: '[₹X,XXX]', after: '[₹XXX]' },
-    { name: '[Customer name]', before: '[₹XX,XXX]', after: '[₹X,XXX]' },
-    { name: '[Customer name]', before: '[₹X,XX,XXX]', after: '[₹XX,XXX]' },
+    { name: 'Ila Singal', photo: 'review-1', before: '₹2,900', after: '₹450' },
+    { name: 'Rajesh Kohli', photo: 'review-2', before: '₹3,800', after: '₹700' },
   ],
   // What the forms' menus send in the lead email, in English whichever language the visitor
   // reads. The order here is the order of the menus; each key matches a label in en.ts and hi.ts.

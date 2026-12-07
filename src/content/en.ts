@@ -429,22 +429,15 @@ export const en = {
     h2: 'Bills that went down, in our customers’ words.',
     p: 'Quotes from people we installed for, with their monthly bill before and after.',
     rating: '[4.9] on Google · [11k] reviews',
-    photo: 'Photo of their rooftop',
+    list: 'Customer reviews',
+    prev: 'Previous reviews',
+    next: 'More reviews',
+    alt: '{name} with their rooftop solar',
     before: 'Bill before',
     after: 'Bill after',
     quotes: [
-      {
-        quote: '[A homeowner’s own words: what changed after solar, in two or three lines.]',
-        meta: '[City] · [3 kW, home]',
-      },
-      {
-        quote: '[A society secretary or RWA member on the common-area bill.]',
-        meta: '[City] · [40 kW, housing society]',
-      },
-      {
-        quote: '[A shop or factory owner on their savings or payback.]',
-        meta: '[City] · [25 kW, factory]',
-      },
+      { quote: 'Amazing service and support. They were professional and quick.', meta: 'Pallavpuram, Meerut · 3 kW' },
+      { quote: 'They did the installation cleanly and explained everything really well, in detail.', meta: 'Pallavpuram, Meerut · 4 kW' },
     ],
   },
   loans: {
