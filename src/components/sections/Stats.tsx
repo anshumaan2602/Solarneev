@@ -45,6 +45,8 @@ export function Stats() {
   const sectionRef = useRef<HTMLElement>(null);
   const progress = useCountUp(sectionRef);
   const sn = statNumbers(site.stats);
+  // Hidden until every figure is set in src/config/site.ts.
+  if (!sn) return null;
   const af = statAffixes(sn, c);
   const eased = 1 - Math.pow(1 - progress, 3);
   const show = (n: StatNumber) => fmtNum(progress < 1 ? n.v * eased : n.v, n.dec);
@@ -97,7 +99,6 @@ export function Stats() {
           </p>
           <a href="#calculator" className={s.cta}>{c.stats.cta}</a>
         </div>
-        {sn.sample && <p className={s.sample}>{c.stats.sample}</p>}
       </div>
     </section>
   );

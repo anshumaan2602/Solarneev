@@ -4,15 +4,7 @@ import type { Copy } from "@/content";
 import type { SiteConfig } from "@/config/site";
 import { fmt, fmtNum } from "./format";
 
-/** The design's sample figures, shown for any figure not yet set in src/config/site.ts. */
-export const SAMPLE_STATS: Record<keyof SiteConfig["stats"], number> = {
-  panelsInstalled: 1000,
-  rooftops: 150,
-  capacityKw: 550,
-  subsidySecuredLakh: 100,
-  cities: 12,
-  statesServed: 3,
-};
+type Figures = SiteConfig["stats"];
 
 export interface StatNumber {
   /** Final value, in the unit it is shown in (kW or MW, lakh or crore). */
@@ -28,16 +20,21 @@ export interface StatNumbers {
   sub: StatNumber & { cr: boolean };
   cities: number;
   states: number;
-  /** Some figures are still the design's samples. */
-  sample: boolean;
 }
 
-export function statNumbers(p: SiteConfig["stats"]): StatNumbers {
-  const value = (k: keyof SiteConfig["stats"]) => Math.max(0, Math.round(p[k] ?? SAMPLE_STATS[k]));
-  const panels = value("panelsInstalled");
-  const roofs = value("rooftops");
-  const capKw = value("capacityKw");
-  const subL = value("subsidySecuredLakh");
+/** A whole number, never below zero. */
+const whole = (n: number) => Math.max(0, Math.round(n));
+
+const allSet = (p: Figures): p is { [K in keyof Figures]: number } => Object.values(p).every((v) => v !== null);
+
+/**
+ * The section's numbers, or null while any figure in src/config/site.ts is unset. The section is
+ * hidden until then, so no made-up figure is ever shown as SOLARNEEV's own.
+ */
+export function statNumbers(p: Figures): StatNumbers | null {
+  if (!allSet(p)) return null;
+  const capKw = whole(p.capacityKw);
+  const subL = whole(p.subsidySecuredLakh);
   const decs = (v: number) => {
     const h = Math.round(v * 100);
     return h % 100 === 0 ? 0 : h % 10 === 0 ? 1 : 2;
@@ -48,13 +45,12 @@ export function statNumbers(p: SiteConfig["stats"]): StatNumbers {
   const subCr = subL >= 100;
   const subV = subCr ? subL / 100 : subL;
   return {
-    panels: { v: panels, dec: 0 },
-    roofs: { v: roofs, dec: 0 },
+    panels: { v: whole(p.panelsInstalled), dec: 0 },
+    roofs: { v: whole(p.rooftops), dec: 0 },
     cap: { v: capV, dec: capMW ? decs(capV) : 0, mw: capMW },
     sub: { v: subV, dec: subCr ? decs(subV) : 0, cr: subCr },
-    cities: Math.max(1, value("cities")),
-    states: Math.max(1, value("statesServed")),
-    sample: Object.values(p).some((v) => v === null),
+    cities: Math.max(1, whole(p.cities)),
+    states: Math.max(1, whole(p.statesServed)),
   };
 }
 
@@ -78,7 +74,7 @@ export function presenceText(sn: StatNumbers, c: Copy): string {
   });
 }
 
-/** The hero's fourth proof point: "150+ rooftops solarised since [YEAR]". */
-export function rooftopsProof(sn: StatNumbers, c: Copy): string {
-  return fmt(c.hero.proof4, { n: fmtNum(sn.roofs.v, 0) });
+/** The hero's fourth proof point, "150+ rooftops solarised", or null until the rooftops figure is set. */
+export function rooftopsProof(rooftops: Figures["rooftops"], c: Copy): string | null {
+  return rooftops === null ? null : fmt(c.hero.proof4, { n: fmtNum(whole(rooftops)) });
 }

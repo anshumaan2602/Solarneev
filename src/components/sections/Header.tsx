@@ -1,5 +1,5 @@
 import { site } from "@/config/site";
-import { rooftopsProof, statNumbers } from "@/lib/stats";
+import { rooftopsProof } from "@/lib/stats";
 import { useLang } from "../providers/LangProvider";
 import { Calculator } from "./Calculator";
 import s from "./Header.module.css";
@@ -10,7 +10,8 @@ import { SolarStage } from "./SolarStage";
 /** The dark top of the page: navigation, headline, the 3D house beside the calculator, proof points. */
 export function Header() {
   const { c } = useLang();
-  const proof = [...c.hero.proof, rooftopsProof(statNumbers(site.stats), c)];
+  const roofs = rooftopsProof(site.stats.rooftops, c);
+  const proof = roofs ? [...c.hero.proof, roofs] : c.hero.proof;
   return (
     <header className={s.header}>
       <div aria-hidden="true" className={s.glow} />

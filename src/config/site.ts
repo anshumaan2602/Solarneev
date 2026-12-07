@@ -19,9 +19,12 @@ export interface SiteConfig {
   mapsUrl: string;
   subsidyPortal: { display: string; href: string };
   copyrightYear: number;
+  /** The Google rating and number of reviews in the badge above the reviews. Null hides the badge. */
+  googleRating: { stars: number; reviews: number } | null;
   /**
-   * "Our work so far". Leave a figure as null until you have the real one: the page then shows
-   * the design's sample figure and labels the numbers as samples while any figure is unset.
+   * "Our work so far". Leave a figure as null until you have the real one. The section stays
+   * hidden until all six are set, and the "rooftops solarised" line at the top of the page until
+   * `rooftops` is.
    */
   stats: {
     panelsInstalled: number | null;
@@ -54,6 +57,7 @@ export const site: SiteConfig = {
   mapsUrl: "https://maps.app.goo.gl/dwewZV1ku3DpiK5y9",
   subsidyPortal: { display: "pmsuryaghar.gov.in", href: "https://pmsuryaghar.gov.in" },
   copyrightYear: 2026,
+  googleRating: null, // e.g. { stars: 4.8, reviews: 37 }
   stats: {
     panelsInstalled: null, // e.g. 1000
     rooftops: null, // e.g. 150

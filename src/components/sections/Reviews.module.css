@@ -84,9 +84,15 @@
   transform: scaleX(-1);
 }
 
+/* Nothing to show beside the heading: no rating set, and no buttons because every card fits. */
+.aside:empty {
+  display: none;
+}
+
 /* Phones swipe, and the edge of the next card shows there is more. */
 @media (max-width: 480px) {
-  .nav {
+  .nav,
+  .aside:not(:has(.rating)) {
     display: none;
   }
 }

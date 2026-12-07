@@ -20,7 +20,7 @@ export const en = {
       '25-year panel warranty',
       'Easy EMIs through bank loans',
     ],
-    proof4: '{n}+ rooftops solarised since [YEAR]',
+    proof4: '{n}+ rooftops solarised',
   },
   stage: {
     drag: 'Drag to look around',
@@ -169,7 +169,6 @@ export const en = {
     sp1: 'in our state',
     spN: 'across {s} states',
     cta: 'Get your estimate',
-    sample: '[Sample numbers. Set your real figures in src/config/site.ts.]',
   },
   packages: {
     h2: 'Package prices for homes',
@@ -428,7 +427,7 @@ export const en = {
   reviews: {
     h2: 'Bills that went down, in our customers’ words.',
     p: 'Quotes from people we installed for, with their monthly bill before and after.',
-    rating: '[4.9] on Google · [11k] reviews',
+    rating: '{stars} on Google · {n} reviews',
     list: 'Customer reviews',
     prev: 'Previous reviews',
     next: 'More reviews',

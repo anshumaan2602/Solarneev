@@ -5,7 +5,9 @@ import review3 from "@/assets/review-3.jpg";
 import review4 from "@/assets/review-4.jpg";
 import review5 from "@/assets/review-5.jpg";
 import review6 from "@/assets/review-6.jpg";
+import { site } from "@/config/site";
 import { shared } from "@/content";
+import { fmt, fmtNum } from "@/lib/format";
 import { useLang } from "../providers/LangProvider";
 import { ArrowIcon, QuoteIcon } from "../ui/icons";
 import ui from "../ui/section.module.css";
@@ -27,6 +29,7 @@ export function Reviews() {
   const id = useId();
   const rowId = useId();
   const r = c.reviews;
+  const rating = site.googleRating;
   const rowRef = useRef<HTMLDivElement>(null);
   // Whether the row is scrolled to its start or its end. Both at once means every card fits.
   const [ends, setEnds] = useState({ start: true, end: false });
@@ -75,12 +78,14 @@ export function Reviews() {
             <p className={s.lead}>{r.p}</p>
           </div>
           <div className={s.aside}>
-            <p className={s.rating}>
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z" fill="#E57A00" />
-              </svg>
-              <span>{r.rating}</span>
-            </p>
+            {rating && (
+              <p className={s.rating}>
+                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 2.8l2.8 5.7 6.3.9-4.6 4.4 1.1 6.2L12 17l-5.6 3 1.1-6.2L2.9 9.4l6.3-.9z" fill="#E57A00" />
+                </svg>
+                <span>{fmt(r.rating, { stars: fmtNum(rating.stars, 1), n: fmtNum(rating.reviews) })}</span>
+              </p>
+            )}
             {!(ends.start && ends.end) && (
               <div className={s.nav}>
                 {/* aria-disabled rather than disabled, so a button keeps focus when the row reaches its end. */}

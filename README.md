@@ -45,16 +45,17 @@ show the phone number. They never pretend to have sent anything.
 | Founder and team names, review names and bills, the Hindi tagline | `src/content/shared.ts` |
 | Team and review photos | `src/assets/`, listed in `Team.tsx` and `Reviews.tsx` |
 | Form menu choices, and the English wording the lead email shows for each | `leadValues` in `src/content/shared.ts`, plus each choice's label in the two content files |
-| Phone numbers, email, address, website, the forms' Web3Forms keys, the "Our work so far" numbers, society and business price per kW | `src/config/site.ts` |
+| Phone numbers, email, address, website, the forms' Web3Forms keys, the Google rating, the "Our work so far" numbers, society and business price per kW | `src/config/site.ts` |
 | Home price list, states (sunshine, tariff, top-ups), slider steps | `src/lib/calc/data.ts` |
 | Subsidy, loan and savings rules | `src/lib/calc/calc.ts` |
 | Colours and font stacks | `src/app/globals.css` |
 | Title and description for search results | `meta` in the two content files |
 
-Text in `[brackets]` is a placeholder from the design waiting for real details: names, photos,
-reviews, the Google rating and the year in "rooftops solarised since [YEAR]". The "Our work so
-far" figures in `src/config/site.ts` start as `null`: the page shows the design's sample figure for
-each one and labels the numbers as samples until every figure is filled in.
+The Google rating and the "Our work so far" figures in `src/config/site.ts` are `null` until you
+have the real ones, and nothing shows for them until then. The rating badge above the reviews
+appears once `googleRating` is set, the "rooftops solarised" line at the top of the page once
+`rooftops` is, and the "Our work so far" section once all six figures are. `npm test` fails if
+any page text still has a `[bracketed]` placeholder from the design.
 
 Prices and subsidies are also quoted in the page text (the hero, the system-type cards, the FAQ).
 If you change a price or a rule, `npm test` fails until those sentences match the calculator again.
@@ -101,4 +102,6 @@ Notes:
 - The system-type cards say their "after subsidy" prices include the UP top-up.
 - The tariff and homes boxes can be cleared and retyped without the figures jumping: the estimate
   keeps the last number in range, and an entry out of range is outlined in red.
-- The sample-stats note points at `src/config/site.ts` instead of the design tool's settings.
+- The Google rating, the "Our work so far" figures and the "rooftops solarised" line stay hidden
+  until their real numbers are set, instead of showing the design's samples. The rooftops line
+  drops the design's "since [YEAR]".

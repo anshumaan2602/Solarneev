@@ -52,13 +52,9 @@ describe("English and Hindi copy", () => {
       expect(c.types.cards).toHaveLength(3);
     }
   });
-  it("shows real customers only: no [bracketed] placeholders on review cards", () => {
-    const cards = [
-      ...leaves(shared.reviews, "shared.reviews"),
-      ...leaves(en.reviews.quotes, "en.reviews.quotes"),
-      ...leaves(hi.reviews.quotes, "hi.reviews.quotes"),
-    ];
-    for (const [path, s] of cards) expect(s, path).not.toMatch(/[[\]]/);
+  it("has no [bracketed] placeholders from the design left in the page text", () => {
+    const text = [...leaves(en, "en"), ...leaves(hi, "hi"), ...leaves(shared, "shared")];
+    for (const [path, s] of text) expect(s, path).not.toMatch(/[[\]]/);
   });
   it("names and describes every state in the calculator", () => {
     for (const c of [en, hi]) {
