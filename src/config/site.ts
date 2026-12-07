@@ -51,7 +51,7 @@ export const site: SiteConfig = {
   },
   website: { display: "www.solarneev.com", href: "https://www.solarneev.com" },
   address: "J-12, Pallavpuram Phase 1, Meerut, Uttar Pradesh 250110",
-  mapsUrl: "https://www.google.com/maps/search/?api=1&query=J-12+Pallavpuram+Phase+1+Meerut+250110",
+  mapsUrl: "https://maps.app.goo.gl/dwewZV1ku3DpiK5y9",
   subsidyPortal: { display: "pmsuryaghar.gov.in", href: "https://pmsuryaghar.gov.in" },
   copyrightYear: 2026,
   stats: {
