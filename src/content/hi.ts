@@ -538,4 +538,11 @@ export const hi: Copy = {
     farmSuccess: 'धन्यवाद। आपका नंबर हमें मिल गया है, पीएम-कुसुम 2.0 खुलते ही हम आपको बताएँगे।',
     failed: 'माफ़ कीजिए, यह भेजा नहीं जा सका। कृपया हमें {phone} पर कॉल करें।',
   },
+  // Not in the design: the call and WhatsApp buttons in the bottom-right corner. `call` and
+  // `whatsapp` are read out by screen readers; `message` is typed into the WhatsApp chat.
+  quick: {
+    call: '{phone} पर कॉल करें',
+    whatsapp: 'WhatsApp पर बात करें, {phone}',
+    message: 'नमस्ते SOLARNEEV, मुझे सोलर के बारे में और जानकारी चाहिए।',
+  },
 };

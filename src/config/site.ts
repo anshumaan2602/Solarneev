@@ -5,7 +5,13 @@ import type { Lang } from "@/content";
 export interface SiteConfig {
   /** Production address, used for canonical and language links. */
   url: string;
+  /**
+   * The first number is the main one: the header, the call button in the bottom-right corner and
+   * the forms' "please call us" message use it. The contact section and footer list them all.
+   */
   phones: { display: string; tel: string }[];
+  /** The number the WhatsApp button in the bottom-right corner opens a chat with. */
+  whatsapp: { display: string; tel: string };
   email: string;
   /**
    * Web3Forms access keys, one per page language. The call-back and farm-pump forms send with the
@@ -44,9 +50,10 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   url: "https://www.solarneev.com",
   phones: [
-    { display: "+91 97624 66681", tel: "+919762466681" },
     { display: "+91 97624 66682", tel: "+919762466682" },
+    { display: "+91 97624 66681", tel: "+919762466681" },
   ],
+  whatsapp: { display: "+91 97624 66682", tel: "+919762466682" },
   email: "solarneev.25@gmail.com",
   web3formsKeys: {
     en: "7eeb3f8e-9cff-4b6c-9d94-8fb9a18ce9e0", // English page: solarneev.com

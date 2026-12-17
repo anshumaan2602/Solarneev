@@ -1,0 +1,67 @@
+/* Call above WhatsApp, fixed in the bottom-right corner. The footer leaves room for them below its
+   last line on narrower screens (Footer.module.css). */
+.buttons {
+  position: fixed;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.button {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  box-shadow: 0 8px 20px rgba(2, 27, 40, 0.3);
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.button:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+}
+
+.call {
+  background: var(--color-orange);
+  color: var(--color-ink);
+}
+
+.whatsapp {
+  background: #25d366; /* WhatsApp green */
+  color: var(--color-white);
+}
+
+/* Only where there is a pointer: on touch screens a tap would leave the button lifted. */
+@media (hover: hover) {
+  .button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(2, 27, 40, 0.34);
+  }
+  .call:hover {
+    background: var(--color-orange-deep);
+  }
+  .whatsapp:hover {
+    background: #1ebe5b;
+  }
+}
+
+@media (max-width: 480px) {
+  .buttons {
+    right: max(16px, env(safe-area-inset-right));
+    bottom: max(16px, env(safe-area-inset-bottom));
+    gap: 10px;
+  }
+  .button {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+@media print {
+  .buttons {
+    display: none;
+  }
+}

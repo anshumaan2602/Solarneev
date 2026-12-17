@@ -536,6 +536,13 @@ export const en = {
     farmSuccess: 'Thank you. We have your number and will tell you when PM-KUSUM 2.0 opens.',
     failed: 'Sorry, this did not send. Please call us on {phone}.',
   },
+  // Not in the design: the call and WhatsApp buttons in the bottom-right corner. `call` and
+  // `whatsapp` are read out by screen readers; `message` is typed into the WhatsApp chat.
+  quick: {
+    call: 'Call {phone}',
+    whatsapp: 'Chat on WhatsApp, {phone}',
+    message: 'Hello SOLARNEEV, I’d like to know more about solar.',
+  },
 };
 
 export type Copy = typeof en;

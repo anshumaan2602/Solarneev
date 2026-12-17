@@ -45,7 +45,8 @@ show the phone number. They never pretend to have sent anything.
 | Founder and team names, review names and bills, the Hindi tagline | `src/content/shared.ts` |
 | Team and review photos | `src/assets/`, listed in `Team.tsx` and `Reviews.tsx` |
 | Form menu choices, and the English wording the lead email shows for each | `leadValues` in `src/content/shared.ts`, plus each choice's label in the two content files |
-| Phone numbers, email, address, website, the forms' Web3Forms keys, the Google rating, the "Our work so far" numbers, society and business price per kW | `src/config/site.ts` |
+| Phone numbers (the first is the main one, used in the header, the call button and the forms' "please call us" message), the WhatsApp number, email, address, website, the forms' Web3Forms keys, the Google rating, the "Our work so far" numbers, society and business price per kW | `src/config/site.ts` |
+| The WhatsApp button's pre-typed message and the two corner buttons' screen-reader labels | `quick` in the two content files |
 | Home price list, states (sunshine, tariff, top-ups), slider steps | `src/lib/calc/data.ts` |
 | Subsidy, loan and savings rules | `src/lib/calc/calc.ts` |
 | Colours and font stacks | `src/app/globals.css` |

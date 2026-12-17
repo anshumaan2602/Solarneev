@@ -18,6 +18,7 @@ import { SubsidyChart } from "./sections/SubsidyChart";
 import { SystemTypes } from "./sections/SystemTypes";
 import { Team } from "./sections/Team";
 import s from "./SitePage.module.css";
+import { ContactButtons } from "./ui/ContactButtons";
 
 /** The whole home page. Both /, in English, and /hi/, in Hindi, render this with their own text. */
 export function SitePage({ initialLang, initialCopy }: { initialLang: Lang; initialCopy: Copy }) {
@@ -48,6 +49,7 @@ function Page() {
       <Faq />
       <Contact />
       <Footer />
+      <ContactButtons />
     </div>
   );
 }

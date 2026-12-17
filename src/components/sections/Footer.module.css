@@ -13,6 +13,14 @@
   line-height: 1.7;
 }
 
+/* Where the text runs under the call and WhatsApp buttons (ContactButtons.module.css), leave room
+   below it so the last lines scroll clear of them. */
+@media (max-width: 900px) {
+  .inner {
+    padding-bottom: 152px;
+  }
+}
+
 .top {
   display: flex;
   flex-wrap: wrap;
